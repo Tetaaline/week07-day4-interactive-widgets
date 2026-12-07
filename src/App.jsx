@@ -1,5 +1,6 @@
 import EventsDemo from "./components/EventsDemo.jsx"
 import CounterWidget from "./components/CounterWidget.jsx"
+import ToggleWidget from "./components/ToggleWidget.jsx"
 
 function App() {
   return (
@@ -8,6 +9,7 @@ function App() {
       <div className="grid gap-6 md:grid-cols-2">
         <EventsDemo />
         <CounterWidget />
+        <ToggleWidget />
       </div>
     </main>
   )
