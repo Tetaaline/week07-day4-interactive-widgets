@@ -3,6 +3,14 @@ import Card from "./Card.jsx"
 
 function TaskBoard({ tasks, onAdd, onToggle, onRemove }) {
   const [text, setText] = useState("")
+  const [filter, setFilter] = useState("all")
+
+  // Worked out from tasks, not stored, so it always matches the real list
+  const visibleTasks = tasks.filter((task) => {
+    if (filter === "active") return !task.done
+    if (filter === "completed") return task.done
+    return true
+  })
 
   function handleSubmit(event) {
     event.preventDefault()
@@ -29,11 +37,27 @@ function TaskBoard({ tasks, onAdd, onToggle, onRemove }) {
         </button>
       </form>
 
+      <div className="mb-3 flex gap-2 text-sm">
+        {["all", "active", "completed"].map((name) => (
+          <button
+            key={name}
+            type="button"
+            onClick={() => setFilter(name)}
+            aria-pressed={filter === name}
+            className={`rounded px-3 py-1 capitalize ${filter === name ? "bg-blue-600 text-white" : "bg-gray-200"}`}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+
       {tasks.length === 0 ? (
         <p className="text-gray-500">No tasks yet</p>
+      ) : visibleTasks.length === 0 ? (
+        <p className="text-gray-500">No {filter} tasks</p>
       ) : (
         <ul className="space-y-2">
-          {tasks.map((task) => (
+          {visibleTasks.map((task) => (
             <li key={task.id} className="flex items-center gap-2">
               <input
                 type="checkbox"
