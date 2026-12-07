@@ -1,4 +1,5 @@
 import EventsDemo from "./components/EventsDemo.jsx"
+import CounterWidget from "./components/CounterWidget.jsx"
 
 function App() {
   return (
@@ -6,6 +7,7 @@ function App() {
       <h1 className="text-3xl font-bold">Interactive Widgets with useState</h1>
       <div className="grid gap-6 md:grid-cols-2">
         <EventsDemo />
+        <CounterWidget />
       </div>
     </main>
   )
