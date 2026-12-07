@@ -1,16 +1,49 @@
-# React + Vite
+# Interactive Widgets with useState
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Class session: Week 7, Day 4 (Thursday): State & Event Handling with useState
 
-Currently, two official plugins are available:
+## What it does
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+One dashboard of small widgets that use only JSX, props and `useState`:
 
-## React Compiler
+- **EventsDemo:** a button with a click handler
+- **CounterWidget:** +1, −1, +3 and Reset. It never goes below 0.
+- **ToggleWidget:** shows and hides a message
+- **ProfileForm:** a controlled form (name, track, available) using one state object
+- **TaskBoard:** add, complete and remove tasks, with an All / Active / Completed filter
+- **TaskSummary:** total, completed and remaining tasks
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Notes
 
-## Expanding the Oxlint configuration
+### `onClick={handler}` vs `onClick={handler()}`
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+`onClick={handler}` gives React the function so React can call it **later, when the button is clicked**. `onClick={handler()}` calls the function **immediately while the component renders**, and gives React whatever it returns (usually `undefined`). The alert would pop up on page load, and clicking would do nothing.
+
+### Why `let count` can't update the UI
+
+Changing a normal variable doesn't tell React anything, so the component never re-renders. The variable is also reset every time the function runs. `useState` keeps the value between renders, and calling `setCount` tells React to render again.
+
+### Why three `setCount(count + 1)` calls only add 1
+
+`count` is the value from the current render. Each of the three calls computes `0 + 1` and asks React to set the count to 1, so the result is 1. With the updater form `setCount((c) => c + 1)`, React passes each call the newest value (0 → 1 → 2 → 3), so it really adds 3.
+
+### Who owns the task data
+
+`App` owns the `tasks` state. It passes `tasks` down to `TaskBoard` and `TaskSummary`, and passes three callbacks to `TaskBoard`:
+
+- `onAdd(text)`: App adds a new task with `[...current, newTask]` and an id from `crypto.randomUUID()`
+- `onToggle(id)`: App uses `map` to make a copy with that task's `done` flipped
+- `onRemove(id)`: App uses `filter` to make a copy without that task
+
+`TaskBoard` never changes the tasks itself. It calls these callbacks, App updates the state, and both components re-render with the new list. `TaskSummary` and the filter work out their numbers and lists from `tasks` on every render instead of storing them.
+
+## How to run
+
+```bash
+npm install
+npm run dev
+```
+
+## Author
+
+Teta Aline
