@@ -1,6 +1,7 @@
 import EventsDemo from "./components/EventsDemo.jsx"
 import CounterWidget from "./components/CounterWidget.jsx"
 import ToggleWidget from "./components/ToggleWidget.jsx"
+import ProfileForm from "./components/ProfileForm.jsx"
 
 function App() {
   return (
@@ -10,6 +11,7 @@ function App() {
         <EventsDemo />
         <CounterWidget />
         <ToggleWidget />
+        <ProfileForm />
       </div>
     </main>
   )
